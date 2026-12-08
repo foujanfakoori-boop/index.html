@@ -1,0 +1,1804 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Serpents et Échelles – Le Passé Composé (4 Joueurs)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: radial-gradient(circle at top left, #fef9c3 0%, #e0f2fe 48%, #dcfce7 100%);
+      color: #1e293b;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* 3D-feel tactile classroom buttons */
+    .btn-game {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+      box-shadow: 0 4px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-game:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.04);
+      box-shadow: 0 6px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-game:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.22);
+    }
+    .btn-game:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 rgba(15, 23, 42, 0.15);
+    }
+
+    /* Dice Roll Animation */
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-18deg) scale(1.12); }
+      40% { transform: rotate(16deg) scale(1.15); }
+      60% { transform: rotate(-14deg) scale(1.1); }
+      80% { transform: rotate(10deg) scale(1.05); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .dice-rolling {
+      animation: diceShake 0.55s ease-in-out;
+    }
+
+    /* Pion bounce and smooth movement */
+    .pion-token {
+      transition: left 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.34s cubic-bezier(0.34, 1.56, 0.64, 1), transform 0.2s ease;
+    }
+    @keyframes activePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+    .pion-active {
+      animation: activePulse 1.4s infinite ease-in-out;
+      z-index: 35 !important;
+    }
+
+    /* Speech bubble pop animation */
+    @keyframes bubblePop {
+      0% { opacity: 0; transform: translate(-50%, 6px) scale(0.85); }
+      15% { opacity: 1; transform: translate(-50%, 0) scale(1.03); }
+      85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+      100% { opacity: 0; transform: translate(-50%, -6px) scale(0.95); }
+    }
+    .speech-bubble {
+      animation: bubblePop 3.2s forwards ease-in-out;
+    }
+
+    /* Confetti particles */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg); opacity: 0.85; }
+    }
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      z-index: 100;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+
+    /* Custom scrollbar for reference panels */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(241, 245, 249, 0.8);
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 8px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    /* Print Styles for Classroom Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .print-break {
+        page-break-before: always;
+      }
+      #board-card {
+        box-shadow: none !important;
+        border: 2px solid #334155 !important;
+      }
+    }
+  </style>
+</head>
+<body class="pb-12">
+
+  <!-- Top Header Banner -->
+  <header class="bg-white/90 backdrop-blur-md border-b-4 border-amber-400 shadow-sm sticky top-0 z-40 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-orange-500 to-rose-500 flex items-center justify-center text-white text-2xl shadow-md border-2 border-white">
+          🎲
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-slate-800 leading-tight">
+            Serpents et Échelles <span class="text-indigo-600">– Le Passé Composé</span>
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 font-semibold">
+            Jeu de société éducatif • Auxiliaire <span class="bg-indigo-100 text-indigo-800 px-1.5 py-0.5 rounded font-bold">AVOIR</span> • 4 Joueurs
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openSetupModal()" class="btn-game bg-indigo-100 hover:bg-indigo-200 text-indigo-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-indigo-300 flex items-center gap-1.5">
+          <span>👥</span> Joueurs (<span id="header-player-count">4</span>)
+        </button>
+        <button onclick="openVerbListModal()" class="btn-game bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-emerald-300 flex items-center gap-1.5">
+          <span>📋</span> 40 Défis de verbes
+        </button>
+        <button onclick="window.print()" class="btn-game bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-amber-300 flex items-center gap-1.5" title="Imprimer le plateau, les règles et la liste des 40 verbes">
+          <span>🖨️</span> Imprimer
+        </button>
+        <button onclick="confirmResetGame()" class="btn-game bg-rose-100 hover:bg-rose-200 text-rose-900 font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border-2 border-rose-300 flex items-center gap-1.5">
+          <span>🔄</span> Recommencer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- LEFT / MAIN COLUMN: Interactive Game Board (7 cols on lg) -->
+      <div class="lg:col-span-7 flex flex-col gap-4">
+
+        <!-- Turn & Action Control Bar -->
+        <div class="bg-white rounded-3xl p-3.5 sm:p-4 shadow-lg border-4 border-indigo-200 flex flex-wrap items-center justify-between gap-3 no-print">
+          <!-- Active Player Info -->
+          <div class="flex items-center gap-3">
+            <div id="active-player-badge" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white font-display font-bold text-xl shadow-md border-2 border-white bg-rose-500">
+              J1
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs uppercase tracking-wider font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-full">
+                  C'est mon tour !
+                </span>
+                <span id="active-player-square-label" class="text-xs font-bold text-slate-500">
+                  Case : 🏁 DÉPART (0)
+                </span>
+              </div>
+              <h2 id="active-player-name" class="text-lg sm:text-xl font-bold text-slate-800 mt-0.5">
+                Joueur 1
+              </h2>
+            </div>
+          </div>
+
+          <!-- Interactive Die & Status -->
+          <div class="flex items-center gap-3 ml-auto">
+            <div id="status-banner" class="hidden sm:block text-right max-w-[190px]">
+              <p id="status-text" class="text-xs font-bold text-slate-600 leading-snug">
+                Clique sur « Lance le dé ! » pour avancer.
+              </p>
+            </div>
+
+            <!-- Visual Die Face -->
+            <div id="die-face" class="w-14 h-14 bg-white rounded-2xl border-4 border-slate-800 shadow-inner flex items-center justify-center select-none">
+              <!-- Pip SVG injected by JS -->
+            </div>
+
+            <!-- Roll Button -->
+            <button id="roll-btn" onclick="handleRollDice()" class="btn-game bg-gradient-to-b from-amber-400 to-orange-500 hover:from-amber-300 hover:to-orange-400 text-slate-950 font-display font-bold text-base sm:text-lg px-4 sm:px-5 py-3 rounded-2xl border-2 border-amber-700 flex items-center gap-2">
+              <span>🎲</span>
+              <span>Lance le dé !</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mobile status banner -->
+        <div class="sm:hidden bg-white/90 rounded-2xl px-4 py-2 border-2 border-indigo-100 text-center no-print">
+          <p id="status-text-mobile" class="text-xs font-bold text-slate-700">
+            Clique sur « Lance le dé ! » pour avancer.
+          </p>
+        </div>
+
+        <!-- GAME BOARD CONTAINER -->
+        <div id="board-card" class="bg-white rounded-3xl p-3 sm:p-5 shadow-xl border-4 border-amber-300 relative overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🗺️</span>
+              <h3 class="font-display font-bold text-slate-800 text-base sm:text-lg">
+                Plateau de jeu (Cases 1 à 40)
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-bold text-slate-600">
+              <span class="inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 px-2 py-1 rounded-lg border border-emerald-200">🪜 6 Échelles</span>
+              <span class="inline-flex items-center gap-1 bg-rose-50 text-rose-800 px-2 py-1 rounded-lg border border-rose-200">🐍 5 Serpents</span>
+              <span class="inline-flex items-center gap-1 bg-amber-50 text-amber-800 px-2 py-1 rounded-lg border border-amber-200">⭐ Bonus</span>
+            </div>
+          </div>
+
+          <!-- Aspect-Ratio Board Wrapper -->
+          <div id="board-wrapper" class="relative w-full select-none rounded-2xl bg-slate-100 p-1.5 sm:p-2 border-2 border-slate-300">
+            <!-- 6 rows x 7 cols Grid (Row 0 has 🏁 DÉPART + 35..40; Rows 1..5 have 1..34) -->
+            <div id="board-grid" class="grid grid-cols-7 gap-1 sm:gap-1.5 relative z-10">
+              <!-- Cells generated dynamically in exact boustrophedon order -->
+            </div>
+
+            <!-- SVG Overlay for Ladders & Snakes -->
+            <svg id="board-overlay-svg" class="absolute inset-0 w-full h-full pointer-events-none z-20" preserveAspectRatio="none">
+              <!-- Ladders and Snakes drawn precisely from center-to-center of grid cells -->
+            </svg>
+
+            <!-- Player Pions Layer -->
+            <div id="pions-layer" class="absolute inset-0 w-full h-full pointer-events-none z-30">
+              <!-- Player tokens positioned dynamically over their active square -->
+            </div>
+          </div>
+
+          <!-- Players Scoreboard / Position Strip -->
+          <div id="players-strip" class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3.5 no-print">
+            <!-- Player cards rendered by JS -->
+          </div>
+        </div>
+
+        <!-- French Expressions Interactive Soundboard -->
+        <div class="bg-white rounded-3xl p-4 shadow-lg border-4 border-sky-200 no-print">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <h3 class="font-display font-bold text-slate-800 text-base sm:text-lg flex items-center gap-2">
+              <span>💬</span> Expressions utiles pendant le jeu
+            </h3>
+            <span class="text-xs font-bold text-sky-700 bg-sky-50 px-2.5 py-1 rounded-full border border-sky-200">
+              Clique pour parler + 🔊
+            </span>
+          </div>
+          <div id="expressions-grid" class="flex flex-wrap gap-2">
+            <!-- Expression chips rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: Bilingual Rules, Symbol Legend, Ladders/Snakes & Reference (5 cols on lg) -->
+      <aside class="lg:col-span-5 flex flex-col gap-4">
+
+        <!-- Tabbed Reference Card -->
+        <div class="bg-white rounded-3xl shadow-lg border-4 border-emerald-200 overflow-hidden">
+          <!-- Tab Buttons -->
+          <div class="grid grid-cols-3 bg-emerald-50 border-b-2 border-emerald-200 p-1.5 gap-1 no-print">
+            <button onclick="switchTab('rules')" id="tab-btn-rules" class="tab-btn font-display font-bold text-xs sm:text-sm py-2 px-2 rounded-xl bg-white text-emerald-900 shadow-sm border border-emerald-200">
+              📜 Règles & Matériel
+            </button>
+            <button onclick="switchTab('legend')" id="tab-btn-legend" class="tab-btn font-display font-bold text-xs sm:text-sm py-2 px-2 rounded-xl text-slate-600 hover:bg-white/60">
+              🔣 Symboles & Cases
+            </button>
+            <button onclick="switchTab('verbs')" id="tab-btn-verbs" class="tab-btn font-display font-bold text-xs sm:text-sm py-2 px-2 rounded-xl text-slate-600 hover:bg-white/60">
+              📚 Liste (1–40)
+            </button>
+          </div>
+
+          <!-- TAB 1: Règles du jeu & Matériel -->
+          <div id="tab-panel-rules" class="p-4 sm:p-5 space-y-4">
+            <!-- Matériel nécessaire -->
+            <div class="bg-amber-50/80 rounded-2xl p-3.5 border-2 border-amber-200">
+              <h3 class="font-display font-bold text-amber-900 text-base mb-2 flex items-center gap-1.5">
+                <span>🎒</span> Matériel nécessaire <span class="text-xs font-sans font-semibold text-amber-700">(Materials Needed)</span>
+              </h3>
+              <ul class="space-y-1.5 text-xs sm:text-sm">
+                <li class="flex justify-between items-center bg-white px-3 py-1.5 rounded-xl border border-amber-100">
+                  <span class="font-bold text-slate-800">🗺️ Un plateau de jeu</span>
+                  <span class="text-slate-500 italic">One game board</span>
+                </li>
+                <li class="flex justify-between items-center bg-white px-3 py-1.5 rounded-xl border border-amber-100">
+                  <span class="font-bold text-slate-800">🎲 Un dé</span>
+                  <span class="text-slate-500 italic">One die</span>
+                </li>
+                <li class="flex justify-between items-center bg-white px-3 py-1.5 rounded-xl border border-amber-100">
+                  <span class="font-bold text-slate-800">♟️ Un pion par joueur</span>
+                  <span class="text-slate-500 italic">One game piece per player</span>
+                </li>
+              </ul>
+            </div>
+
+            <!-- Règles du jeu -->
+            <div>
+              <h3 class="font-display font-bold text-slate-800 text-base mb-2.5 flex items-center gap-1.5">
+                <span>📖</span> Règles du jeu <span class="text-xs font-sans font-semibold text-slate-500">(Game Rules)</span>
+              </h3>
+              <ol class="space-y-2 text-xs sm:text-sm">
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">1. Placez vos pions sur la case DÉPART.</div>
+                  <div class="text-slate-500 text-xs">Place your game pieces on START.</div>
+                </li>
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">2. Chacun votre tour, lancez le dé.</div>
+                  <div class="text-slate-500 text-xs">Take turns rolling the die.</div>
+                </li>
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">3. Avancez du nombre de cases indiquées par le dé.</div>
+                  <div class="text-slate-500 text-xs">Move forward the number of spaces shown.</div>
+                </li>
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">4. Trouvez le numéro de votre case dans la section Défis de verbes.</div>
+                  <div class="text-slate-500 text-xs">Find your square number in the Verb Challenge section.</div>
+                </li>
+                <li class="bg-indigo-50/70 p-2.5 rounded-xl border border-indigo-200">
+                  <div class="font-bold text-indigo-950">5. Dites la phrase complète au passé composé.</div>
+                  <div class="text-indigo-700 text-xs">Say the complete sentence using the passé composé (with AVOIR).</div>
+                </li>
+                <li class="bg-emerald-50/70 p-2.5 rounded-xl border border-emerald-200">
+                  <div class="font-bold text-emerald-950">6. Si votre phrase est correcte, restez sur votre case.</div>
+                  <div class="text-emerald-700 text-xs">If your sentence is correct, stay on your square.</div>
+                </li>
+                <li class="bg-rose-50/70 p-2.5 rounded-xl border border-rose-200">
+                  <div class="font-bold text-rose-950">7. Si votre phrase est incorrecte, reculez d'une case.</div>
+                  <div class="text-rose-700 text-xs">If your sentence is incorrect, move back one space.</div>
+                </li>
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">8. Si vous arrivez au bas d'une échelle, montez jusqu'à la case indiquée.</div>
+                  <div class="text-slate-500 text-xs">If you land at the bottom of a ladder, climb up.</div>
+                </li>
+                <li class="bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                  <div class="font-bold text-slate-800">9. Si vous arrivez sur la tête d'un serpent, descendez jusqu'à la case indiquée.</div>
+                  <div class="text-slate-500 text-xs">If you land on a snake, slide down.</div>
+                </li>
+                <li class="bg-amber-50 p-2.5 rounded-xl border border-amber-300">
+                  <div class="font-bold text-amber-950">10. Le premier joueur à atteindre la case ARRIVÉE gagne la partie !</div>
+                  <div class="text-amber-800 text-xs">The first player to reach FINISH wins!</div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <!-- TAB 2: Légende & Tableaux Échelles/Serpents -->
+          <div id="tab-panel-legend" class="hidden p-4 sm:p-5 space-y-4">
+            <!-- Légende – Les symboles -->
+            <div>
+              <h3 class="font-display font-bold text-slate-800 text-base mb-2">
+                Légende – Les symboles
+              </h3>
+              <div class="overflow-hidden rounded-2xl border-2 border-slate-200">
+                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-slate-100 text-slate-700 font-display">
+                      <th class="py-2 px-3 border-b border-slate-200">Symbole</th>
+                      <th class="py-2 px-3 border-b border-slate-200">Français</th>
+                      <th class="py-2 px-3 border-b border-slate-200">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-200 bg-white">
+                    <tr>
+                      <td class="py-2 px-3 font-bold">🏁 DÉPART</td>
+                      <td class="py-2 px-3 font-semibold">Départ</td>
+                      <td class="py-2 px-3 text-slate-600">Commence ici</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-bold">🏆 ARRIVÉE</td>
+                      <td class="py-2 px-3 font-semibold">Arrivée</td>
+                      <td class="py-2 px-3 text-slate-600">Tu as gagné !</td>
+                    </tr>
+                    <tr class="bg-emerald-50/40">
+                      <td class="py-2 px-3 font-bold text-emerald-800">🪜 ÉCHELLE</td>
+                      <td class="py-2 px-3 font-semibold text-emerald-800">Monte !</td>
+                      <td class="py-2 px-3 text-emerald-700">Monte jusqu'à la case indiquée</td>
+                    </tr>
+                    <tr class="bg-rose-50/40">
+                      <td class="py-2 px-3 font-bold text-rose-800">🐍 SERPENT</td>
+                      <td class="py-2 px-3 font-semibold text-rose-800">Descends !</td>
+                      <td class="py-2 px-3 text-rose-700">Descends jusqu'à la case indiquée</td>
+                    </tr>
+                    <tr class="bg-amber-50/40">
+                      <td class="py-2 px-3 font-bold text-amber-800">⭐ BONUS</td>
+                      <td class="py-2 px-3 font-semibold text-amber-800">Défi bonus !</td>
+                      <td class="py-2 px-3 text-amber-700">Fais une deuxième phrase</td>
+                    </tr>
+                    <tr>
+                      <td class="py-2 px-3 font-bold text-red-700">❌ ERREUR</td>
+                      <td class="py-2 px-3 font-semibold text-red-700">Essaie encore !</td>
+                      <td class="py-2 px-3 text-slate-600">Recule d'une case</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Two-column Ladders & Snakes Tables -->
+            <div class="grid grid-cols-2 gap-3">
+              <!-- Les échelles -->
+              <div class="rounded-2xl border-2 border-emerald-300 overflow-hidden bg-emerald-50/40">
+                <div class="bg-emerald-600 text-white font-display font-bold text-xs sm:text-sm px-3 py-2 text-center">
+                  🪜 Les échelles – Monte !
+                </div>
+                <table class="w-full text-center text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-emerald-100 text-emerald-900 font-bold">
+                      <th class="py-1.5 px-2 border-b border-emerald-200">Case</th>
+                      <th class="py-1.5 px-2 border-b border-emerald-200">Monte à la case</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-emerald-200 bg-white font-bold text-slate-700">
+                    <tr><td class="py-1.5">3</td><td class="py-1.5 text-emerald-700">12 ⬆️</td></tr>
+                    <tr><td class="py-1.5">8</td><td class="py-1.5 text-emerald-700">18 ⬆️</td></tr>
+                    <tr><td class="py-1.5">14</td><td class="py-1.5 text-emerald-700">24 ⬆️</td></tr>
+                    <tr><td class="py-1.5">19</td><td class="py-1.5 text-emerald-700">29 ⬆️</td></tr>
+                    <tr><td class="py-1.5">25</td><td class="py-1.5 text-emerald-700">35 ⬆️</td></tr>
+                    <tr><td class="py-1.5">32</td><td class="py-1.5 text-emerald-700">39 ⬆️</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Les serpents -->
+              <div class="rounded-2xl border-2 border-rose-300 overflow-hidden bg-rose-50/40">
+                <div class="bg-rose-600 text-white font-display font-bold text-xs sm:text-sm px-3 py-2 text-center">
+                  🐍 Les serpents – Descends !
+                </div>
+                <table class="w-full text-center text-xs sm:text-sm">
+                  <thead>
+                    <tr class="bg-rose-100 text-rose-900 font-bold">
+                      <th class="py-1.5 px-2 border-b border-rose-200">Case</th>
+                      <th class="py-1.5 px-2 border-b border-rose-200">Descends à la case</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-rose-200 bg-white font-bold text-slate-700">
+                    <tr><td class="py-1.5">11</td><td class="py-1.5 text-rose-700">4 ⬇️</td></tr>
+                    <tr><td class="py-1.5">17</td><td class="py-1.5 text-rose-700">7 ⬇️</td></tr>
+                    <tr><td class="py-1.5">23</td><td class="py-1.5 text-rose-700">13 ⬇️</td></tr>
+                    <tr><td class="py-1.5">30</td><td class="py-1.5 text-rose-700">20 ⬇️</td></tr>
+                    <tr><td class="py-1.5">38</td><td class="py-1.5 text-rose-700">27 ⬇️</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: Quick List of 40 Verb Challenges -->
+          <div id="tab-panel-verbs" class="hidden p-4 sm:p-5">
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div>
+                <h3 class="font-display font-bold text-slate-800 text-base">Défis de verbes (1–40)</h3>
+                <p class="text-xs text-slate-500">Utilisez la bonne forme d'<strong>AVOIR</strong> au passé composé.</p>
+              </div>
+              <button onclick="toggleSidebarAnswers()" id="sidebar-answer-toggle" class="text-xs font-bold px-2.5 py-1.5 rounded-xl bg-indigo-100 text-indigo-800 hover:bg-indigo-200 border border-indigo-300">
+                👁️ Voir réponses
+              </button>
+            </div>
+            <div id="sidebar-verb-list" class="max-h-[470px] overflow-y-auto rounded-2xl border-2 border-slate-200 divide-y divide-slate-100 bg-white">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Printable Classroom Reference Section (Visible only when printing) -->
+    <section class="hidden print-only mt-8 print-break">
+      <h2 class="text-2xl font-bold mb-2">Serpents et Échelles – Le Passé Composé (Feuille de classe)</h2>
+      <p class="text-sm mb-4">Dites la phrase complète à voix haute au passé composé en utilisant la bonne forme d'AVOIR.</p>
+      <div id="print-verb-grid" class="grid grid-cols-2 gap-x-8 gap-y-1 text-sm border-t border-slate-400 pt-3">
+        <!-- Populated by JS for clean printing -->
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: VERB CHALLENGE (Défi de verbes)                  -->
+  <!-- ========================================================= -->
+  <div id="challenge-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-lg w-full border-4 border-indigo-400 shadow-2xl overflow-hidden transform transition-all">
+      <!-- Modal Header -->
+      <div id="challenge-header" class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span id="challenge-square-badge" class="bg-white text-indigo-800 font-display font-bold text-lg px-3 py-1 rounded-xl shadow">
+            Case #1
+          </span>
+          <div>
+            <div id="challenge-subtitle" class="text-xs uppercase tracking-wider font-extrabold text-indigo-200">
+              Défi de verbes
+            </div>
+            <div id="challenge-player-label" class="font-display font-bold text-base">
+              Tour de Joueur 1
+            </div>
+          </div>
+        </div>
+        <div id="challenge-special-tag" class="hidden bg-amber-300 text-amber-950 font-display font-bold text-xs px-3 py-1.5 rounded-full shadow">
+          ⭐ DÉFI BONUS !
+        </div>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-5 sm:p-6 space-y-4">
+        <div class="bg-indigo-50/70 rounded-2xl p-3.5 border border-indigo-200 text-center">
+          <p class="text-xs sm:text-sm font-bold text-indigo-950">
+            🗣️ Dites la phrase complète à voix haute au <span class="underline decoration-amber-400 decoration-2">passé composé</span>.
+          </p>
+          <p class="text-xs text-indigo-700 mt-0.5">
+            Utilisez la bonne forme d'<strong>AVOIR</strong>. (Say the complete sentence aloud.)
+          </p>
+        </div>
+
+        <!-- Prompt Card -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-4 border-amber-300 rounded-3xl p-6 text-center shadow-inner">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-amber-700 block mb-1">
+            Sujet + Verbe
+          </span>
+          <div id="challenge-prompt-text" class="font-display font-bold text-3xl sm:text-4xl text-slate-900 tracking-tight">
+            Je / jouer
+          </div>
+        </div>
+
+        <!-- Upcoming Ladder / Snake Preview Notice -->
+        <div id="challenge-feature-notice" class="hidden rounded-2xl p-3 text-center font-bold text-xs sm:text-sm border-2">
+          <!-- Filled if current square has a ladder, snake, or bonus -->
+        </div>
+
+        <!-- Answer Verification Box -->
+        <div class="flex flex-col items-center gap-2">
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleChallengeAnswer()" id="btn-reveal-answer" class="btn-game bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl border-2 border-sky-300 flex items-center gap-1.5">
+              <span>👁️</span> Vérifier la réponse
+            </button>
+            <button type="button" onclick="speakCurrentChallengeAnswer()" class="btn-game bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs sm:text-sm px-3.5 py-2 rounded-xl border-2 border-purple-300 flex items-center gap-1" title="Écouter la prononciation">
+              <span>🔊</span> Écouter
+            </button>
+          </div>
+
+          <div id="challenge-answer-box" class="hidden w-full bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3 text-center mt-1">
+            <span class="text-[11px] uppercase font-extrabold text-emerald-700 block">Réponse attendue (Passé composé)</span>
+            <p id="challenge-answer-text" class="font-display font-bold text-xl sm:text-2xl text-emerald-950 mt-0.5">
+              J'ai joué.
+            </p>
+            <p id="challenge-answer-en" class="text-xs text-emerald-700 italic mt-0.5">
+              (I played / I have played)
+            </p>
+          </div>
+        </div>
+
+        <!-- Evaluation Buttons (Group / Teacher Decision) -->
+        <div class="pt-2 border-t-2 border-slate-100">
+          <p class="text-center text-xs font-bold text-slate-500 mb-2.5">
+            La phrase prononcée est-elle correcte ?
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <button type="button" onclick="resolveChallenge(true)" class="btn-game bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold text-base py-3.5 px-4 rounded-2xl border-2 border-emerald-800 flex flex-col items-center justify-center leading-tight">
+              <span>✅ Correct !</span>
+              <span class="text-[11px] font-sans font-semibold opacity-95 mt-0.5">Reste sur la case</span>
+            </button>
+
+            <button type="button" onclick="resolveChallenge(false)" class="btn-game bg-gradient-to-b from-rose-500 to-red-600 text-white font-display font-bold text-base py-3.5 px-4 rounded-2xl border-2 border-red-800 flex flex-col items-center justify-center leading-tight">
+              <span>❌ Incorrect</span>
+              <span class="text-[11px] font-sans font-semibold opacity-95 mt-0.5">Recule d'une case</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: PLAYER SETUP (2–4 Players, defaults to 4)        -->
+  <!-- ========================================================= -->
+  <div id="setup-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-indigo-400 shadow-2xl overflow-hidden">
+      <div class="bg-indigo-600 text-white px-5 py-4 flex items-center justify-between">
+        <h3 class="font-display font-bold text-xl flex items-center gap-2">
+          <span>👥</span> Configuration des joueurs
+        </h3>
+        <button onclick="closeSetupModal()" class="text-white/80 hover:text-white font-bold text-xl px-2">✕</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-extrabold uppercase tracking-wider text-slate-600 mb-2">
+            Nombre de joueurs (2 à 4 joueurs)
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="selectPlayerCount(2)" id="count-btn-2" class="count-btn py-2.5 rounded-xl font-display font-bold border-2 border-slate-200 bg-slate-50 text-slate-700">
+              2 Joueurs
+            </button>
+            <button type="button" onclick="selectPlayerCount(3)" id="count-btn-3" class="count-btn py-2.5 rounded-xl font-display font-bold border-2 border-slate-200 bg-slate-50 text-slate-700">
+              3 Joueurs
+            </button>
+            <button type="button" onclick="selectPlayerCount(4)" id="count-btn-4" class="count-btn py-2.5 rounded-xl font-display font-bold border-2 border-indigo-500 bg-indigo-100 text-indigo-900">
+              4 Joueurs
+            </button>
+          </div>
+        </div>
+
+        <div id="player-inputs-container" class="space-y-2.5">
+          <!-- Inputs generated dynamically -->
+        </div>
+
+        <div class="pt-2 flex gap-2">
+          <button type="button" onclick="closeSetupModal()" class="w-1/3 btn-game bg-slate-200 text-slate-800 font-bold py-3 rounded-2xl border-2 border-slate-300">
+            Annuler
+          </button>
+          <button type="button" onclick="applyPlayerSetup()" class="w-2/3 btn-game bg-emerald-500 text-white font-display font-bold py-3 rounded-2xl border-2 border-emerald-700">
+            Valider & Jouer !
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: FULL 40 VERB CHALLENGES MODAL                    -->
+  <!-- ========================================================= -->
+  <div id="verb-list-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-3 sm:p-5 no-print">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] flex flex-col border-4 border-emerald-400 shadow-2xl overflow-hidden">
+      <div class="bg-emerald-600 text-white px-5 py-4 flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl">📋 Section Défis de verbes (1 à 40)</h3>
+          <p class="text-xs text-emerald-100">Dites la phrase complète à voix haute avec la bonne forme d'AVOIR.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="toggleModalAnswers()" id="modal-answer-toggle" class="bg-white text-emerald-900 font-bold text-xs px-3 py-1.5 rounded-xl shadow">
+            👁️ Afficher les réponses
+          </button>
+          <button onclick="closeVerbListModal()" class="text-white/90 hover:text-white font-bold text-xl px-2">✕</button>
+        </div>
+      </div>
+      <div id="modal-verb-grid" class="p-4 sm:p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 bg-slate-50">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 4: VICTORY CELEBRATION (🏆 ARRIVÉE)                 -->
+  <!-- ========================================================= -->
+  <div id="victory-modal" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-md w-full border-4 border-amber-400 shadow-2xl p-6 text-center space-y-4">
+      <div class="w-20 h-20 mx-auto rounded-full bg-gradient-to-br from-amber-300 to-orange-500 flex items-center justify-center text-5xl shadow-lg border-4 border-white">
+        🏆
+      </div>
+      <div>
+        <span class="inline-block bg-amber-100 text-amber-900 font-display font-bold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-1">
+          Case 40 • ARRIVÉE !
+        </span>
+        <h2 id="winner-title" class="font-display font-bold text-3xl text-slate-900">
+          Joueur 1 a gagné !
+        </h2>
+        <p class="text-base font-bold text-indigo-600 mt-1">
+          « J'ai gagné ! Bravo ! »
+        </p>
+      </div>
+      <p class="text-sm text-slate-600">
+        Félicitations ! Tu as maîtrisé le passé composé avec l'auxiliaire <strong>AVOIR</strong> jusqu'à la ligne d'arrivée.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+        <button onclick="speakFrench('J\'ai gagné ! Bravo !')" class="btn-game flex-1 bg-sky-100 text-sky-900 font-bold py-3 px-4 rounded-2xl border-2 border-sky-300">
+          🔊 Écouter « Bravo ! »
+        </button>
+        <button onclick="resetGameImmediately()" class="btn-game flex-1 bg-gradient-to-b from-emerald-400 to-emerald-600 text-white font-display font-bold py-3 px-4 rounded-2xl border-2 border-emerald-800">
+          🔄 Rejouer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 5: RESET CONFIRMATION (Custom Modal - No alert())   -->
+  <!-- ========================================================= -->
+  <div id="reset-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 no-print">
+    <div class="bg-white rounded-3xl max-w-sm w-full border-4 border-rose-300 shadow-2xl p-5 text-center space-y-4">
+      <div class="text-4xl">🔄</div>
+      <h3 class="font-display font-bold text-xl text-slate-800">Recommencer la partie ?</h3>
+      <p class="text-sm text-slate-600">
+        Tous les pions retourneront sur la case <strong>🏁 DÉPART</strong>.
+      </p>
+      <div class="flex gap-2.5">
+        <button onclick="closeResetModal()" class="btn-game flex-1 bg-slate-100 text-slate-800 font-bold py-2.5 rounded-xl border-2 border-slate-300">
+          Annuler
+        </button>
+        <button onclick="resetGameImmediately()" class="btn-game flex-1 bg-rose-500 text-white font-display font-bold py-2.5 rounded-xl border-2 border-rose-700">
+          Oui, recommencer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATASET: 40 VERB CHALLENGES, LADDERS, SNAKES, BONUS & EXPRESSIONS
+    // =========================================================================
+    const VERB_CHALLENGES = [
+      { id: 1, prompt: "Je / jouer", answer: "J'ai joué.", en: "I played" },
+      { id: 2, prompt: "Tu / finir", answer: "Tu as fini.", en: "You finished" },
+      { id: 3, prompt: "Elle / pouvoir", answer: "Elle a pu.", en: "She was able to / could" },
+      { id: 4, prompt: "Nous / regarder", answer: "Nous avons regardé.", en: "We watched" },
+      { id: 5, prompt: "Ils / vouloir", answer: "Ils ont voulu.", en: "They wanted" },
+      { id: 6, prompt: "Vous / voir", answer: "Vous avez vu.", en: "You saw" },
+      { id: 7, prompt: "Il / savoir", answer: "Il a su.", en: "He knew / found out" },
+      { id: 8, prompt: "Elles / recevoir", answer: "Elles ont reçu.", en: "They (f.) received" },
+      { id: 9, prompt: "Je / tenir", answer: "J'ai tenu.", en: "I held" },
+      { id: 10, prompt: "Tu / choisir", answer: "Tu as choisi.", en: "You chose" },
+      { id: 11, prompt: "Nous / croire", answer: "Nous avons cru.", en: "We believed" },
+      { id: 12, prompt: "Elle / perdre", answer: "Elle a perdu.", en: "She lost" },
+      { id: 13, prompt: "Vous / lire", answer: "Vous avez lu.", en: "You read" },
+      { id: 14, prompt: "Ils / boire", answer: "Ils ont bu.", en: "They drank" },
+      { id: 15, prompt: "On / vivre", answer: "On a vécu.", en: "We / One lived" },
+      { id: 16, prompt: "Je / connaître", answer: "J'ai connu.", en: "I knew / met" },
+      { id: 17, prompt: "Tu / devoir", answer: "Tu as dû.", en: "You had to" },
+      { id: 18, prompt: "Il / faire", answer: "Il a fait.", en: "He did / made" },
+      { id: 19, prompt: "Nous / mettre", answer: "Nous avons mis.", en: "We put" },
+      { id: 20, prompt: "Elles / prendre", answer: "Elles ont pris.", en: "They (f.) took" },
+      { id: 21, prompt: "Vous / comprendre", answer: "Vous avez compris.", en: "You understood" },
+      { id: 22, prompt: "J’ / apprendre", answer: "J'ai appris.", en: "I learned" },
+      { id: 23, prompt: "Tu / mettre", answer: "Tu as mis.", en: "You put" },
+      { id: 24, prompt: "Elle / ouvrir", answer: "Elle a ouvert.", en: "She opened" },
+      { id: 25, prompt: "Ils / offrir", answer: "Ils ont offert.", en: "They offered / gave" },
+      { id: 26, prompt: "Nous / souffrir", answer: "Nous avons souffert.", en: "We suffered" },
+      { id: 27, prompt: "Vous / découvrir", answer: "Vous avez découvert.", en: "You discovered" },
+      { id: 28, prompt: "Il / conduire", answer: "Il a conduit.", en: "He drove" },
+      { id: 29, prompt: "Elles / construire", answer: "Elles ont construit.", en: "They (f.) built" },
+      { id: 30, prompt: "Je / produire", answer: "J'ai produit.", en: "I produced" },
+      { id: 31, prompt: "Tu / traduire", answer: "Tu as traduit.", en: "You translated" },
+      { id: 32, prompt: "Nous / dire", answer: "Nous avons dit.", en: "We said / told" },
+      { id: 33, prompt: "Elle / écrire", answer: "Elle a écrit.", en: "She wrote" },
+      { id: 34, prompt: "Ils / rire", answer: "Ils ont ri.", en: "They laughed" },
+      { id: 35, prompt: "Vous / suivre", answer: "Vous avez suivi.", en: "You followed" },
+      { id: 36, prompt: "Je / être", answer: "J'ai été.", en: "I was / have been" },
+      { id: 37, prompt: "Tu / avoir", answer: "Tu as eu.", en: "You had" },
+      { id: 38, prompt: "Nous / faire", answer: "Nous avons fait.", en: "We did / made" },
+      { id: 39, prompt: "Elles / danser", answer: "Elles ont dansé.", en: "They (f.) danced" },
+      { id: 40, prompt: "Il / vendre", answer: "Il a vendu.", en: "He sold" }
+    ];
+
+    // Exact Ladders from specifications (Case -> Monte à la case)
+    const LADDERS = {
+      3: 12,
+      8: 18,
+      14: 24,
+      19: 29,
+      25: 35,
+      32: 39
+    };
+
+    // Exact Snakes from specifications (Case -> Descends à la case)
+    const SNAKES = {
+      11: 4,
+      17: 7,
+      23: 13,
+      30: 20,
+      38: 27
+    };
+
+    // Bonus Squares (⭐ BONUS - Défi bonus ! Fais une deuxième phrase)
+    const BONUS_SQUARES = new Set([5, 15, 22, 34]);
+
+    // Exact French Expressions from specifications
+    const EXPRESSIONS = [
+      { fr: "C'est mon tour !", en: "It's my turn!", icon: "🙋" },
+      { fr: "À toi !", en: "Your turn!", icon: "👉" },
+      { fr: "Lance le dé !", en: "Roll the die!", icon: "🎲" },
+      { fr: "Avance de trois cases !", en: "Move forward three spaces!", icon: "⏩" },
+      { fr: "Recule d'une case !", en: "Move back one space!", icon: "⏪" },
+      { fr: "Monte l'échelle !", en: "Climb the ladder!", icon: "🪜" },
+      { fr: "Descends le serpent !", en: "Slide down the snake!", icon: "🐍" },
+      { fr: "J'ai gagné !", en: "I won!", icon: "🏆" },
+      { fr: "Bravo !", en: "Well done!", icon: "👏" }
+    ];
+
+    // Default 4 Players Palette & Tokens
+    const PLAYER_PRESETS = [
+      { name: "Joueur 1", short: "J1", emoji: "🦊", bg: "#ef4444", border: "#991b1b", lightBg: "#fef2f2", text: "#991b1b" },
+      { name: "Joueur 2", short: "J2", emoji: "🐸", bg: "#10b981", border: "#065f46", lightBg: "#ecfdf5", text: "#065f46" },
+      { name: "Joueur 3", short: "J3", emoji: "🦁", bg: "#3b82f6", border: "#1e40af", lightBg: "#eff6ff", text: "#1e40af" },
+      { name: "Joueur 4", short: "J4", emoji: "🦄", bg: "#a855f7", border: "#6b21a8", lightBg: "#faf5ff", text: "#6b21a8" }
+    ];
+
+    // =========================================================================
+    // 2. GAME STATE
+    // =========================================================================
+    let gameState = {
+      players: PLAYER_PRESETS.map((p, idx) => ({
+        id: idx,
+        name: p.name,
+        short: p.short,
+        emoji: p.emoji,
+        bg: p.bg,
+        border: p.border,
+        lightBg: p.lightBg,
+        text: p.text,
+        pos: 0 // 0 = DÉPART, 1..40 = board squares
+      })),
+      currentPlayerIndex: 0,
+      dieValue: 6,
+      isAnimating: false,
+      activeChallenge: null, // { squareNum, isBonusSecondPrompt, bonusChallengeObj }
+      sidebarShowAnswers: false,
+      modalShowAnswers: false,
+      setupDraftCount: 4
+    };
+
+    // =========================================================================
+    // 3. BOARD LAYOUT (6 Rows x 7 Cols = 42 slots: 1 blank, 0 DÉPART, 1..40)
+    // =========================================================================
+    // Bottom-to-top winding boustrophedon path:
+    // Row 5 (bottom): [0 DÉPART] -> [1] -> [2] -> [3] -> [4] -> [5] -> [6]
+    // Row 4:          [13] <- [12] <- [11] <- [10] <- [9] <- [8] <- [7]
+    // Row 3:          [14] -> [15] -> [16] -> [17] -> [18] -> [19] -> [20]
+    // Row 2:          [27] <- [26] <- [25] <- [24] <- [23] <- [22] <- [21]
+    // Row 1:          [28] -> [29] -> [30] -> [31] -> [32] -> [33] -> [34]
+    // Row 0 (top):    [spacer] [40 🏆] <- [39] <- [38] <- [37] <- [36] <- [35]
+    const BOARD_ROWS = [
+      [null, 40, 39, 38, 37, 36, 35],
+      [28, 29, 30, 31, 32, 33, 34],
+      [27, 26, 25, 24, 23, 22, 21],
+      [14, 15, 16, 17, 18, 19, 20],
+      [13, 12, 11, 10, 9, 8, 7],
+      [0, 1, 2, 3, 4, 5, 6]
+    ];
+
+    // Pastel classroom tile colors
+    const CELL_PALETTE = [
+      "bg-sky-100 border-sky-300",
+      "bg-amber-100 border-amber-300",
+      "bg-emerald-100 border-emerald-300",
+      "bg-purple-100 border-purple-300",
+      "bg-rose-100 border-rose-300",
+      "bg-teal-100 border-teal-300"
+    ];
+
+    function buildBoardGrid() {
+      const grid = document.getElementById("board-grid");
+      grid.innerHTML = "";
+
+      BOARD_ROWS.forEach((row, rIdx) => {
+        row.forEach((num, cIdx) => {
+          if (num === null) {
+            // Decorative corner tile with mini legend hint
+            const spacer = document.createElement("div");
+            spacer.className = "aspect-square rounded-xl bg-amber-50/70 border-2 border-dashed border-amber-300 flex flex-col items-center justify-center p-1 text-center";
+            spacer.innerHTML = `
+              <span class="text-base sm:text-xl">🎓</span>
+              <span class="text-[9px] sm:text-[10px] font-display font-bold text-amber-800 leading-tight">Passé<br/>Composé</span>
+            `;
+            grid.appendChild(spacer);
+            return;
+          }
+
+          const cell = document.createElement("div");
+          cell.id = `board-cell-${num}`;
+          cell.dataset.square = num;
+
+          let extraClasses = CELL_PALETTE[(num + rIdx) % CELL_PALETTE.length];
+          let badgeHtml = "";
+          let subTextHtml = "";
+
+          if (num === 0) {
+            extraClasses = "bg-gradient-to-br from-emerald-500 to-teal-600 border-emerald-800 text-white shadow-sm";
+            badgeHtml = `<span class="text-base sm:text-xl leading-none">🏁</span>`;
+            subTextHtml = `<span class="font-display font-bold text-[9px] sm:text-[11px] tracking-tight leading-none mt-0.5">DÉPART</span>`;
+          } else if (num === 40) {
+            extraClasses = "bg-gradient-to-br from-amber-400 via-yellow-400 to-orange-500 border-amber-800 text-slate-950 shadow-sm";
+            badgeHtml = `<span class="text-base sm:text-xl leading-none">🏆</span>`;
+            subTextHtml = `<span class="font-display font-bold text-[9px] sm:text-[11px] tracking-tight leading-none mt-0.5">ARRIVÉE</span>`;
+          } else if (LADDERS[num]) {
+            extraClasses = "bg-emerald-100 border-emerald-500 text-emerald-950";
+            badgeHtml = `<span class="text-[10px] sm:text-xs font-extrabold text-emerald-800 bg-white/85 px-1 rounded leading-tight">🪜→${LADDERS[num]}</span>`;
+          } else if (SNAKES[num]) {
+            extraClasses = "bg-rose-100 border-rose-500 text-rose-950";
+            badgeHtml = `<span class="text-[10px] sm:text-xs font-extrabold text-rose-800 bg-white/85 px-1 rounded leading-tight">🐍→${SNAKES[num]}</span>`;
+          } else if (BONUS_SQUARES.has(num)) {
+            extraClasses = "bg-amber-100 border-amber-500 text-amber-950";
+            badgeHtml = `<span class="text-[10px] sm:text-xs font-extrabold text-amber-800 bg-white/85 px-1 rounded leading-tight">⭐ BONUS</span>`;
+          }
+
+          const verbObj = num >= 1 && num <= 40 ? VERB_CHALLENGES[num - 1] : null;
+          const miniVerbHint = verbObj && num !== 40
+            ? `<span class="hidden md:block text-[9px] text-slate-700/90 font-semibold truncate w-full text-center px-0.5 leading-tight">${verbObj.prompt}</span>`
+            : "";
+
+          cell.className = `aspect-square rounded-xl border-2 ${extraClasses} relative flex flex-col items-center justify-between p-1 sm:p-1.5 transition-transform hover:scale-[1.03] cursor-pointer`;
+          cell.title = num === 0
+            ? "🏁 DÉPART — Commence ici"
+            : `Case ${num}: ${verbObj.prompt} (${verbObj.answer})`;
+
+          // Allow clicking a square to preview its verb prompt
+          if (num >= 1 && num <= 40) {
+            cell.onclick = () => previewSquareVerb(num);
+          }
+
+          if (num === 0 || num === 40) {
+            cell.innerHTML = `
+              <span class="self-start font-display font-bold text-[10px] sm:text-xs opacity-90">${num === 0 ? "0" : "40"}</span>
+              <div class="flex flex-col items-center justify-center my-auto">
+                ${badgeHtml}
+                ${subTextHtml}
+              </div>
+            `;
+          } else {
+            cell.innerHTML = `
+              <div class="w-full flex items-center justify-between leading-none">
+                <span class="font-display font-bold text-xs sm:text-sm text-slate-800">${num}</span>
+              </div>
+              <div class="my-auto flex flex-col items-center justify-center w-full">
+                ${badgeHtml}
+                ${miniVerbHint}
+              </div>
+            `;
+          }
+
+          grid.appendChild(cell);
+        });
+      });
+
+      // Draw SVG ladders & snakes and place tokens once layout settles
+      requestAnimationFrame(() => {
+        drawBoardSnakesAndLadders();
+        renderPlayerPions();
+      });
+    }
+
+    // =========================================================================
+    // 4. SVG LADDERS & SNAKES OVERLAY RENDERER
+    // =========================================================================
+    function getCellCenter(squareNum) {
+      const wrapper = document.getElementById("board-wrapper");
+      const cell = document.getElementById(`board-cell-${squareNum}`);
+      if (!wrapper || !cell) return null;
+
+      const wrapRect = wrapper.getBoundingClientRect();
+      const cellRect = cell.getBoundingClientRect();
+
+      return {
+        x: cellRect.left - wrapRect.left + cellRect.width / 2,
+        y: cellRect.top - wrapRect.top + cellRect.height / 2,
+        w: cellRect.width,
+        h: cellRect.height
+      };
+    }
+
+    function drawBoardSnakesAndLadders() {
+      const svg = document.getElementById("board-overlay-svg");
+      const wrapper = document.getElementById("board-wrapper");
+      if (!svg || !wrapper) return;
+
+      const rect = wrapper.getBoundingClientRect();
+      svg.setAttribute("viewBox", `0 0 ${rect.width} ${rect.height}`);
+      svg.innerHTML = "";
+
+      // 1. Draw Ladders (🪜 Échelles)
+      Object.entries(LADDERS).forEach(([startStr, endNum]) => {
+        const start = getCellCenter(Number(startStr));
+        const end = getCellCenter(Number(endNum));
+        if (!start || !end) return;
+
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
+        const len = Math.hypot(dx, dy);
+        if (len === 0) return;
+
+        // Perpendicular offset for two wooden ladder rails
+        const railOffset = Math.min(10, start.w * 0.16);
+        const nx = (-dy / len) * railOffset;
+        const ny = (dx / len) * railOffset;
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("opacity", "0.86");
+
+        // Left & right rails
+        const rail1 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        rail1.setAttribute("x1", start.x + nx);
+        rail1.setAttribute("y1", start.y + ny);
+        rail1.setAttribute("x2", end.x + nx);
+        rail1.setAttribute("y2", end.y + ny);
+        rail1.setAttribute("stroke", "#b45309");
+        rail1.setAttribute("stroke-width", "4.5");
+        rail1.setAttribute("stroke-linecap", "round");
+
+        const rail2 = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        rail2.setAttribute("x1", start.x - nx);
+        rail2.setAttribute("y1", start.y - ny);
+        rail2.setAttribute("x2", end.x - nx);
+        rail2.setAttribute("y2", end.y - ny);
+        rail2.setAttribute("stroke", "#b45309");
+        rail2.setAttribute("stroke-width", "4.5");
+        rail2.setAttribute("stroke-linecap", "round");
+
+        g.appendChild(rail1);
+        g.appendChild(rail2);
+
+        // Rungs along the ladder
+        const steps = Math.max(4, Math.floor(len / 18));
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const rx = start.x + dx * t;
+          const ry = start.y + dy * t;
+          const rung = document.createElementNS("http://www.w3.org/2000/svg", "line");
+          rung.setAttribute("x1", rx + nx);
+          rung.setAttribute("y1", ry + ny);
+          rung.setAttribute("x2", rx - nx);
+          rung.setAttribute("y2", ry - ny);
+          rung.setAttribute("stroke", "#f59e0b");
+          rung.setAttribute("stroke-width", "3.2");
+          rung.setAttribute("stroke-linecap", "round");
+          g.appendChild(rung);
+        }
+
+        svg.appendChild(g);
+      });
+
+      // 2. Draw Snakes (🐍 Serpents)
+      const snakeColors = ["#e11d48", "#7c3aed", "#db2777", "#ea580c", "#dc2626"];
+      Object.entries(SNAKES).forEach(([headStr, tailNum], idx) => {
+        const head = getCellCenter(Number(headStr));
+        const tail = getCellCenter(Number(tailNum));
+        if (!head || !tail) return;
+
+        const dx = tail.x - head.x;
+        const dy = tail.y - head.y;
+        const len = Math.hypot(dx, dy);
+        if (len === 0) return;
+
+        const nx = -dy / len;
+        const ny = dx / len;
+        const waveAmp = Math.min(22, len * 0.16);
+
+        // Two cubic bezier control points for an S-curve snake body
+        const c1x = head.x + dx * 0.33 + nx * waveAmp;
+        const c1y = head.y + dy * 0.33 + ny * waveAmp;
+        const c2x = head.x + dx * 0.66 - nx * waveAmp;
+        const c2y = head.y + dy * 0.66 - ny * waveAmp;
+
+        const d = `M ${head.x} ${head.y} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${tail.x} ${tail.y}`;
+        const color = snakeColors[idx % snakeColors.length];
+
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        g.setAttribute("opacity", "0.84");
+
+        // Snake outer outline
+        const bodyOuter = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        bodyOuter.setAttribute("d", d);
+        bodyOuter.setAttribute("fill", "none");
+        bodyOuter.setAttribute("stroke", "#ffffff");
+        bodyOuter.setAttribute("stroke-width", "9");
+        bodyOuter.setAttribute("stroke-linecap", "round");
+
+        // Snake main colored body
+        const bodyMain = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        bodyMain.setAttribute("d", d);
+        bodyMain.setAttribute("fill", "none");
+        bodyMain.setAttribute("stroke", color);
+        bodyMain.setAttribute("stroke-width", "6");
+        bodyMain.setAttribute("stroke-linecap", "round");
+
+        // Snake pattern dots
+        const bodyDots = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        bodyDots.setAttribute("d", d);
+        bodyDots.setAttribute("fill", "none");
+        bodyDots.setAttribute("stroke", "#fef08a");
+        bodyDots.setAttribute("stroke-width", "2.5");
+        bodyDots.setAttribute("stroke-dasharray", "3 9");
+        bodyDots.setAttribute("stroke-linecap", "round");
+
+        // Snake Head Circle at start square
+        const headCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        headCircle.setAttribute("cx", head.x);
+        headCircle.setAttribute("cy", head.y);
+        headCircle.setAttribute("r", "7.5");
+        headCircle.setAttribute("fill", color);
+        headCircle.setAttribute("stroke", "#ffffff");
+        headCircle.setAttribute("stroke-width", "2");
+
+        // Eyes
+        const eye1 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        eye1.setAttribute("cx", head.x - 2.5);
+        eye1.setAttribute("cy", head.y - 2);
+        eye1.setAttribute("r", "1.4");
+        eye1.setAttribute("fill", "#ffffff");
+
+        const eye2 = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        eye2.setAttribute("cx", head.x + 2.5);
+        eye2.setAttribute("cy", head.y - 2);
+        eye2.setAttribute("r", "1.4");
+        eye2.setAttribute("fill", "#ffffff");
+
+        g.appendChild(bodyOuter);
+        g.appendChild(bodyMain);
+        g.appendChild(bodyDots);
+        g.appendChild(headCircle);
+        g.appendChild(eye1);
+        g.appendChild(eye2);
+
+        svg.appendChild(g);
+      });
+    }
+
+    // =========================================================================
+    // 5. PLAYER PIONS & SCOREBOARD STRIP
+    // =========================================================================
+    function renderPlayerPions() {
+      const layer = document.getElementById("pions-layer");
+      if (!layer) return;
+
+      // Group players by their current square so overlapping pions fan out neatly
+      const grouped = {};
+      gameState.players.forEach((p) => {
+        if (!grouped[p.pos]) grouped[p.pos] = [];
+        grouped[p.pos].push(p);
+      });
+
+      // Offsets for 1, 2, 3, or 4 tokens sharing a single square
+      const offsets = [
+        [{ x: 0, y: 0 }],
+        [{ x: -10, y: -4 }, { x: 10, y: 4 }],
+        [{ x: -10, y: -8 }, { x: 10, y: -8 }, { x: 0, y: 9 }],
+        [{ x: -10, y: -8 }, { x: 10, y: -8 }, { x: -10, y: 8 }, { x: 10, y: 8 }]
+      ];
+
+      gameState.players.forEach((player) => {
+        let token = document.getElementById(`pion-player-${player.id}`);
+        if (!token) {
+          token = document.createElement("div");
+          token.id = `pion-player-${player.id}`;
+          layer.appendChild(token);
+        }
+
+        const center = getCellCenter(player.pos);
+        if (!center) return;
+
+        const group = grouped[player.pos];
+        const idxInGroup = group.findIndex((item) => item.id === player.id);
+        const groupOffsets = offsets[Math.min(group.length, 4) - 1];
+        const off = groupOffsets[idxInGroup] || { x: 0, y: 0 };
+
+        const isCurrent = player.id === gameState.currentPlayerIndex;
+
+        token.className = `pion-token absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold text-white shadow-md border-2 border-white select-none ${isCurrent ? "pion-active ring-2 ring-amber-400" : ""}`;
+        token.style.backgroundColor = player.bg;
+        token.style.left = `${center.x + off.x - 14}px`;
+        token.style.top = `${center.y + off.y - 14}px`;
+        token.style.zIndex = isCurrent ? "35" : String(25 + player.id);
+        token.innerHTML = `<span>${player.emoji}</span>`;
+      });
+    }
+
+    function renderPlayersStrip() {
+      const strip = document.getElementById("players-strip");
+      strip.innerHTML = "";
+
+      gameState.players.forEach((p, idx) => {
+        const isTurn = idx === gameState.currentPlayerIndex;
+        const card = document.createElement("div");
+        card.className = `rounded-2xl p-2.5 border-2 transition-all flex items-center gap-2.5 ${
+          isTurn
+            ? "bg-amber-50 border-amber-400 shadow-md scale-[1.02]"
+            : "bg-slate-50 border-slate-200 opacity-85"
+        }`;
+
+        const posLabel = p.pos === 0 ? "🏁 DÉPART" : p.pos === 40 ? "🏆 ARRIVÉE" : `Case ${p.pos}`;
+
+        card.innerHTML = `
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-base shrink-0 shadow-sm border border-white" style="background-color: ${p.bg}">
+            ${p.emoji}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="font-display font-bold text-xs sm:text-sm text-slate-800 truncate">${escapeHtml(p.name)}</span>
+              ${isTurn ? '<span class="w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>' : ""}
+            </div>
+            <div class="text-[11px] font-bold text-slate-500">${posLabel}</div>
+          </div>
+        `;
+        strip.appendChild(card);
+      });
+
+      // Update Header / Active Turn Banner
+      const active = gameState.players[gameState.currentPlayerIndex];
+      const badge = document.getElementById("active-player-badge");
+      badge.style.backgroundColor = active.bg;
+      badge.textContent = active.emoji;
+
+      document.getElementById("active-player-name").textContent = active.name;
+      document.getElementById("active-player-square-label").textContent =
+        active.pos === 0
+          ? "Case : 🏁 DÉPART (0)"
+          : active.pos === 40
+          ? "Case : 🏆 ARRIVÉE (40)"
+          : `Case : #${active.pos}`;
+      document.getElementById("header-player-count").textContent = gameState.players.length;
+    }
+
+    // =========================================================================
+    // 6. DICE RENDERING & STEP-BY-STEP MOVEMENT ENGINE
+    // =========================================================================
+    function renderDieFace(value) {
+      const dieEl = document.getElementById("die-face");
+      const pipMap = {
+        1: [[50, 50]],
+        2: [[28, 28], [72, 72]],
+        3: [[26, 26], [50, 50], [74, 74]],
+        4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+        5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+        6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+      };
+      const pips = pipMap[value] || pipMap[6];
+      const circles = pips
+        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="9.5" fill="#1e293b" />`)
+        .join("");
+
+      dieEl.innerHTML = `<svg viewBox="0 0 100 100" class="w-10 h-10">${circles}</svg>`;
+    }
+
+    function setStatusMessage(msg) {
+      const d = document.getElementById("status-text");
+      const m = document.getElementById("status-text-mobile");
+      if (d) d.textContent = msg;
+      if (m) m.textContent = msg;
+    }
+
+    async function handleRollDice() {
+      if (gameState.isAnimating) return;
+      gameState.isAnimating = true;
+      document.getElementById("roll-btn").disabled = true;
+
+      const activePlayer = gameState.players[gameState.currentPlayerIndex];
+      const dieEl = document.getElementById("die-face");
+      dieEl.classList.add("dice-rolling");
+
+      // Animate rapid face flickers
+      let finalRoll = Math.floor(Math.random() * 6) + 1;
+      for (let i = 0; i < 7; i++) {
+        renderDieFace(Math.floor(Math.random() * 6) + 1);
+        await sleep(65);
+      }
+      renderDieFace(finalRoll);
+      gameState.dieValue = finalRoll;
+      dieEl.classList.remove("dice-rolling");
+
+      const targetSquare = Math.min(40, activePlayer.pos + finalRoll);
+      const stepsToMove = targetSquare - activePlayer.pos;
+
+      setStatusMessage(`${activePlayer.name} a fait ${finalRoll} ! Avance de ${stepsToMove} case${stepsToMove > 1 ? "s" : ""}...`);
+
+      // Step-by-step hop animation
+      for (let s = 0; s < stepsToMove; s++) {
+        activePlayer.pos += 1;
+        renderPlayerPions();
+        renderPlayersStrip();
+        await sleep(320);
+      }
+
+      // Open the Verb Challenge Modal for the landed square (1..40)
+      openVerbChallengeModal(activePlayer.pos, false);
+    }
+
+    // =========================================================================
+    // 7. VERB CHALLENGE MODAL & OUTCOME LOGIC
+    // =========================================================================
+    function openVerbChallengeModal(squareNum, isBonusSecondPrompt = false) {
+      const activePlayer = gameState.players[gameState.currentPlayerIndex];
+      const challengeData = isBonusSecondPrompt
+        ? getRandomBonusChallenge(squareNum)
+        : VERB_CHALLENGES[squareNum - 1];
+
+      gameState.activeChallenge = {
+        squareNum,
+        isBonusSecondPrompt,
+        challengeObj: challengeData
+      };
+
+      // Populate UI
+      document.getElementById("challenge-square-badge").textContent = isBonusSecondPrompt
+        ? `⭐ Bonus (Case #${squareNum})`
+        : `Case #${squareNum}`;
+      document.getElementById("challenge-subtitle").textContent = isBonusSecondPrompt
+        ? "Défi bonus ! Fais une deuxième phrase"
+        : "Défi de verbes • Passé composé";
+      document.getElementById("challenge-player-label").textContent = `${activePlayer.emoji} Tour de ${activePlayer.name}`;
+      document.getElementById("challenge-prompt-text").textContent = challengeData.prompt;
+      document.getElementById("challenge-answer-text").textContent = challengeData.answer;
+      document.getElementById("challenge-answer-en").textContent = `(${challengeData.en})`;
+
+      // Reset Answer Box visibility
+      document.getElementById("challenge-answer-box").classList.add("hidden");
+      document.getElementById("btn-reveal-answer").innerHTML = `<span>👁️</span> Vérifier la réponse`;
+
+      // Bonus Badge
+      const specialTag = document.getElementById("challenge-special-tag");
+      if (BONUS_SQUARES.has(squareNum)) {
+        specialTag.classList.remove("hidden");
+      } else {
+        specialTag.classList.add("hidden");
+      }
+
+      // Feature notice (Ladder, Snake, Bonus, or Finish)
+      const notice = document.getElementById("challenge-feature-notice");
+      notice.className = "rounded-2xl p-3 text-center font-bold text-xs sm:text-sm border-2";
+
+      if (squareNum === 40) {
+        notice.classList.remove("hidden");
+        notice.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+        notice.innerHTML = `🏆 <strong>Case ARRIVÉE !</strong> Réussis cette phrase pour gagner la partie !`;
+      } else if (LADDERS[squareNum]) {
+        notice.classList.remove("hidden");
+        notice.classList.add("bg-emerald-50", "border-emerald-300", "text-emerald-900");
+        notice.innerHTML = `🪜 <strong>Bas d'une échelle !</strong> Si ta phrase est correcte, tu montes à la case <strong>${LADDERS[squareNum]}</strong> !`;
+      } else if (SNAKES[squareNum]) {
+        notice.classList.remove("hidden");
+        notice.classList.add("bg-rose-50", "border-rose-300", "text-rose-900");
+        notice.innerHTML = `🐍 <strong>Tête d'un serpent !</strong> Après ce défi, tu glisses à la case <strong>${SNAKES[squareNum]}</strong>.`;
+      } else if (BONUS_SQUARES.has(squareNum) && !isBonusSecondPrompt) {
+        notice.classList.remove("hidden");
+        notice.classList.add("bg-amber-50", "border-amber-300", "text-amber-900");
+        notice.innerHTML = `⭐ <strong>Case BONUS !</strong> Réussis cette phrase, puis fais une deuxième phrase bonus !`;
+      } else {
+        notice.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("challenge-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function getRandomBonusChallenge(excludeSquareNum) {
+      const pool = VERB_CHALLENGES.filter((v) => v.id !== excludeSquareNum);
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function toggleChallengeAnswer() {
+      const box = document.getElementById("challenge-answer-box");
+      const btn = document.getElementById("btn-reveal-answer");
+      const isHidden = box.classList.contains("hidden");
+      if (isHidden) {
+        box.classList.remove("hidden");
+        btn.innerHTML = `<span>🙈</span> Masquer la réponse`;
+      } else {
+        box.classList.add("hidden");
+        btn.innerHTML = `<span>👁️</span> Vérifier la réponse`;
+      }
+    }
+
+    function speakCurrentChallengeAnswer() {
+      if (!gameState.activeChallenge) return;
+      speakFrench(gameState.activeChallenge.challengeObj.answer);
+    }
+
+    async function resolveChallenge(isCorrect) {
+      const modal = document.getElementById("challenge-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+      const activePlayer = gameState.players[gameState.currentPlayerIndex];
+      const { squareNum, isBonusSecondPrompt } = gameState.activeChallenge;
+
+      if (isCorrect) {
+        // Check if this is a ⭐ BONUS square and we haven't done the 2nd phrase yet
+        if (BONUS_SQUARES.has(squareNum) && !isBonusSecondPrompt) {
+          showSpeechBubbleAbovePlayer(activePlayer.id, "⭐ Défi bonus !");
+          setStatusMessage(`Bravo ${activePlayer.name} ! Défi bonus : fais une deuxième phrase !`);
+          await sleep(650);
+          openVerbChallengeModal(squareNum, true);
+          return;
+        }
+
+        showSpeechBubbleAbovePlayer(activePlayer.id, "Bravo ! ✅");
+
+        // Check for Victory on Square 40
+        if (activePlayer.pos === 40) {
+          triggerVictory(activePlayer);
+          return;
+        }
+
+        // Check for Ladder (🪜 Monte !)
+        if (LADDERS[activePlayer.pos]) {
+          const dest = LADDERS[activePlayer.pos];
+          await sleep(450);
+          showSpeechBubbleAbovePlayer(activePlayer.id, `🪜 Monte l'échelle ! (→ ${dest})`);
+          setStatusMessage(`🪜 Monte l'échelle ! ${activePlayer.name} grimpe jusqu'à la case ${dest} !`);
+          activePlayer.pos = dest;
+          renderPlayerPions();
+          renderPlayersStrip();
+          await sleep(750);
+        }
+        // Check for Snake (🐍 Descends !)
+        else if (SNAKES[activePlayer.pos]) {
+          const dest = SNAKES[activePlayer.pos];
+          await sleep(450);
+          showSpeechBubbleAbovePlayer(activePlayer.id, `🐍 Descends le serpent ! (→ ${dest})`);
+          setStatusMessage(`🐍 Descends le serpent ! ${activePlayer.name} glisse jusqu'à la case ${dest}.`);
+          activePlayer.pos = dest;
+          renderPlayerPions();
+          renderPlayersStrip();
+          await sleep(750);
+        } else {
+          setStatusMessage(`Bravo ! ${activePlayer.name} reste sur la case ${activePlayer.pos}.`);
+          await sleep(500);
+        }
+      } else {
+        // Incorrect: Move back 1 space (❌ Recule d'une case)
+        const newPos = Math.max(0, activePlayer.pos - 1);
+        showSpeechBubbleAbovePlayer(activePlayer.id, "❌ Recule d'une case !");
+        setStatusMessage(`❌ Essaie encore ! ${activePlayer.name} recule d'une case (Case ${newPos}).`);
+        activePlayer.pos = newPos;
+        renderPlayerPions();
+        renderPlayersStrip();
+        await sleep(650);
+
+        // If moving back 1 space lands on a snake head, slide down as well
+        if (SNAKES[activePlayer.pos]) {
+          const dest = SNAKES[activePlayer.pos];
+          await sleep(400);
+          showSpeechBubbleAbovePlayer(activePlayer.id, `🐍 Descends le serpent ! (→ ${dest})`);
+          activePlayer.pos = dest;
+          renderPlayerPions();
+          renderPlayersStrip();
+          await sleep(650);
+        }
+      }
+
+      // Advance to next player's turn
+      advanceTurn();
+    }
+
+    function advanceTurn() {
+      gameState.currentPlayerIndex = (gameState.currentPlayerIndex + 1) % gameState.players.length;
+      gameState.isAnimating = false;
+      document.getElementById("roll-btn").disabled = false;
+
+      const nextPlayer = gameState.players[gameState.currentPlayerIndex];
+      renderPlayerPions();
+      renderPlayersStrip();
+      setStatusMessage(`À toi, ${nextPlayer.name} ! Clique sur « Lance le dé ! »`);
+    }
+
+    // Preview any square when clicked on the board
+    function previewSquareVerb(num) {
+      if (gameState.isAnimating) return;
+      const v = VERB_CHALLENGES[num - 1];
+      if (!v) return;
+      setStatusMessage(`Case #${num} : ${v.prompt} → « ${v.answer} »`);
+    }
+
+    // =========================================================================
+    // 8. FRENCH EXPRESSIONS SOUNDBOARD & SPEECH BUBBLES
+    // =========================================================================
+    function renderExpressions() {
+      const container = document.getElementById("expressions-grid");
+      container.innerHTML = "";
+
+      EXPRESSIONS.forEach((exp) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "btn-game bg-sky-50 hover:bg-sky-100 border-2 border-sky-200 rounded-2xl px-3 py-2 text-left flex items-center gap-2";
+        btn.innerHTML = `
+          <span class="text-base">${exp.icon}</span>
+          <div>
+            <div class="font-display font-bold text-xs sm:text-sm text-sky-950 leading-tight">${exp.fr}</div>
+            <div class="text-[11px] text-slate-500 leading-tight">${exp.en}</div>
+          </div>
+        `;
+        btn.onclick = () => {
+          const active = gameState.players[gameState.currentPlayerIndex];
+          showSpeechBubbleAbovePlayer(active.id, `${exp.icon} ${exp.fr}`);
+          speakFrench(exp.fr);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function showSpeechBubbleAbovePlayer(playerId, text) {
+      const layer = document.getElementById("pions-layer");
+      const token = document.getElementById(`pion-player-${playerId}`);
+      if (!layer || !token) return;
+
+      // Remove any existing bubble
+      const old = document.getElementById("active-speech-bubble");
+      if (old) old.remove();
+
+      const bubble = document.createElement("div");
+      bubble.id = "active-speech-bubble";
+      bubble.className = "speech-bubble absolute bg-slate-900 text-white font-display font-bold text-xs px-3 py-1.5 rounded-xl shadow-lg whitespace-nowrap z-50 pointer-events-none border-2 border-amber-300";
+      bubble.textContent = text;
+
+      const left = parseFloat(token.style.left || "0") + 14;
+      const top = Math.max(4, parseFloat(token.style.top || "0") - 34);
+      bubble.style.left = `${left}px`;
+      bubble.style.top = `${top}px`;
+
+      layer.appendChild(bubble);
+      setTimeout(() => {
+        if (bubble.parentNode) bubble.remove();
+      }, 3200);
+    }
+
+    function speakFrench(text) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = "fr-FR";
+          utter.rate = 0.92;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {
+        // Fail silently if speech synthesis is unavailable in browser
+      }
+    }
+
+    // =========================================================================
+    // 9. REFERENCE TABS, VERB LISTS & PRINT VIEW
+    // =========================================================================
+    function switchTab(tabName) {
+      ["rules", "legend", "verbs"].forEach((t) => {
+        const panel = document.getElementById(`tab-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          panel.classList.remove("hidden");
+          btn.className = "tab-btn font-display font-bold text-xs sm:text-sm py-2 px-2 rounded-xl bg-white text-emerald-900 shadow-sm border border-emerald-200";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "tab-btn font-display font-bold text-xs sm:text-sm py-2 px-2 rounded-xl text-slate-600 hover:bg-white/60";
+        }
+      });
+    }
+
+    function renderVerbReferenceLists() {
+      // 1. Sidebar compact list
+      const sidebarList = document.getElementById("sidebar-verb-list");
+      sidebarList.innerHTML = VERB_CHALLENGES.map((v) => {
+        let icon = "";
+        if (LADDERS[v.id]) icon = `<span class="text-[11px] text-emerald-700 font-bold">🪜→${LADDERS[v.id]}</span>`;
+        else if (SNAKES[v.id]) icon = `<span class="text-[11px] text-rose-700 font-bold">🐍→${SNAKES[v.id]}</span>`;
+        else if (BONUS_SQUARES.has(v.id)) icon = `<span class="text-[11px] text-amber-700 font-bold">⭐</span>`;
+
+        return `
+          <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs sm:text-sm hover:bg-slate-50">
+            <div class="flex items-center gap-2">
+              <span class="w-6 h-6 rounded-lg bg-indigo-100 text-indigo-900 font-display font-bold text-xs flex items-center justify-center shrink-0">${v.id}</span>
+              <span class="font-bold text-slate-800">${v.prompt}</span>
+              ${icon}
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="${gameState.sidebarShowAnswers ? "" : "hidden"} font-bold text-emerald-700 text-xs">${v.answer}</span>
+              <button onclick="speakFrench('${v.answer.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 px-1" title="Écouter">🔊</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      // 2. Full Modal Grid
+      const modalGrid = document.getElementById("modal-verb-grid");
+      modalGrid.innerHTML = VERB_CHALLENGES.map((v) => `
+        <div class="bg-white rounded-2xl p-3 border-2 border-slate-200 flex flex-col justify-between gap-1 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="bg-indigo-600 text-white font-display font-bold text-xs px-2 py-0.5 rounded-lg">#${v.id}</span>
+            <button onclick="speakFrench('${v.answer.replace(/'/g, "\\'")}')" class="text-xs bg-slate-100 hover:bg-indigo-100 px-2 py-0.5 rounded-lg font-bold text-slate-700">🔊</button>
+          </div>
+          <div class="font-display font-bold text-base text-slate-900 mt-1">${v.prompt}</div>
+          <div class="${gameState.modalShowAnswers ? "" : "hidden"} text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2 py-1 rounded-lg border border-emerald-200 mt-1">
+            ${v.answer}
+          </div>
+        </div>
+      `).join("");
+
+      // 3. Printable grid
+      const printGrid = document.getElementById("print-verb-grid");
+      printGrid.innerHTML = VERB_CHALLENGES.map((v) => `
+        <div class="py-0.5 border-b border-slate-200 flex justify-between">
+          <span><strong>${v.id}.</strong> ${v.prompt}</span>
+          <span class="text-slate-500">______________________</span>
+        </div>
+      `).join("");
+    }
+
+    function toggleSidebarAnswers() {
+      gameState.sidebarShowAnswers = !gameState.sidebarShowAnswers;
+      document.getElementById("sidebar-answer-toggle").textContent = gameState.sidebarShowAnswers
+        ? "🙈 Masquer"
+        : "👁️ Voir réponses";
+      renderVerbReferenceLists();
+    }
+
+    function toggleModalAnswers() {
+      gameState.modalShowAnswers = !gameState.modalShowAnswers;
+      document.getElementById("modal-answer-toggle").textContent = gameState.modalShowAnswers
+        ? "🙈 Masquer les réponses"
+        : "👁️ Afficher les réponses";
+      renderVerbReferenceLists();
+    }
+
+    function openVerbListModal() {
+      const m = document.getElementById("verb-list-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeVerbListModal() {
+      const m = document.getElementById("verb-list-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    // =========================================================================
+    // 10. PLAYER SETUP MODAL (2–4 Players, defaults to 4)
+    // =========================================================================
+    function openSetupModal() {
+      gameState.setupDraftCount = gameState.players.length;
+      selectPlayerCount(gameState.setupDraftCount);
+      const m = document.getElementById("setup-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeSetupModal() {
+      const m = document.getElementById("setup-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function selectPlayerCount(count) {
+      gameState.setupDraftCount = count;
+      [2, 3, 4].forEach((n) => {
+        const btn = document.getElementById(`count-btn-${n}`);
+        if (n === count) {
+          btn.className = "count-btn py-2.5 rounded-xl font-display font-bold border-2 border-indigo-500 bg-indigo-100 text-indigo-900";
+        } else {
+          btn.className = "count-btn py-2.5 rounded-xl font-display font-bold border-2 border-slate-200 bg-slate-50 text-slate-700";
+        }
+      });
+
+      const container = document.getElementById("player-inputs-container");
+      container.innerHTML = "";
+      for (let i = 0; i < count; i++) {
+        const preset = PLAYER_PRESETS[i];
+        const existingName = gameState.players[i] ? gameState.players[i].name : preset.name;
+        const row = document.createElement("div");
+        row.className = "flex items-center gap-2.5 bg-slate-50 p-2 rounded-2xl border border-slate-200";
+        row.innerHTML = `
+          <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white font-bold shrink-0" style="background-color: ${preset.bg}">
+            ${preset.emoji}
+          </div>
+          <input id="setup-player-name-${i}" type="text" maxlength="18" value="${escapeHtml(existingName)}" placeholder="${preset.name}" class="w-full bg-white border-2 border-slate-200 focus:border-indigo-400 outline-none rounded-xl px-3 py-1.5 text-sm font-bold text-slate-800" />
+        `;
+        container.appendChild(row);
+      }
+    }
+
+    function applyPlayerSetup() {
+      const count = gameState.setupDraftCount;
+      const updatedPlayers = [];
+      for (let i = 0; i < count; i++) {
+        const preset = PLAYER_PRESETS[i];
+        const inputEl = document.getElementById(`setup-player-name-${i}`);
+        const cleanName = inputEl && inputEl.value.trim() ? inputEl.value.trim() : preset.name;
+        updatedPlayers.push({
+          id: i,
+          name: cleanName,
+          short: preset.short,
+          emoji: preset.emoji,
+          bg: preset.bg,
+          border: preset.border,
+          lightBg: preset.lightBg,
+          text: preset.text,
+          pos: 0
+        });
+      }
+
+      gameState.players = updatedPlayers;
+      gameState.currentPlayerIndex = 0;
+      gameState.isAnimating = false;
+      document.getElementById("roll-btn").disabled = false;
+
+      // Clear old pion DOM nodes so exact count re-renders cleanly
+      document.getElementById("pions-layer").innerHTML = "";
+
+      renderPlayerPions();
+      renderPlayersStrip();
+      setStatusMessage(`Nouvelle partie avec ${count} joueurs ! C'est le tour de ${gameState.players[0].name}.`);
+      closeSetupModal();
+    }
+
+    // =========================================================================
+    // 11. VICTORY & RESET HELPERS
+    // =========================================================================
+    function triggerVictory(winner) {
+      document.getElementById("winner-title").textContent = `${winner.emoji} ${winner.name} a gagné !`;
+      const m = document.getElementById("victory-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+      launchConfetti();
+      speakFrench(`Bravo ${winner.name} ! J'ai gagné !`);
+    }
+
+    function launchConfetti() {
+      const colors = ["#ef4444", "#f59e0b", "#10b981", "#3b82f6", "#a855f7", "#ec4899"];
+      for (let i = 0; i < 65; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDuration = `${2.2 + Math.random() * 2.3}s`;
+        piece.style.animationDelay = `${Math.random() * 0.6}s`;
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 5200);
+      }
+    }
+
+    function confirmResetGame() {
+      const m = document.getElementById("reset-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeResetModal() {
+      const m = document.getElementById("reset-modal");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function resetGameImmediately() {
+      closeResetModal();
+      const vic = document.getElementById("victory-modal");
+      vic.classList.add("hidden");
+      vic.classList.remove("flex");
+
+      gameState.players.forEach((p) => (p.pos = 0));
+      gameState.currentPlayerIndex = 0;
+      gameState.isAnimating = false;
+      document.getElementById("roll-btn").disabled = false;
+
+      renderPlayerPions();
+      renderPlayersStrip();
+      setStatusMessage(`Partie réinitialisée ! C'est le tour de ${gameState.players[0].name}.`);
+    }
+
+    // =========================================================================
+    // 12. UTILITIES & INITIALIZATION
+    // =========================================================================
+    function sleep(ms) {
+      return new Promise((resolve) => setTimeout(resolve, ms));
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.addEventListener("resize", () => {
+      drawBoardSnakesAndLadders();
+      renderPlayerPions();
+    });
+
+    window.onload = function () {
+      renderDieFace(6);
+      buildBoardGrid();
+      renderPlayersStrip();
+      renderExpressions();
+      renderVerbReferenceLists();
+    };
+  </script>
+</body>
+</html>
